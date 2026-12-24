@@ -77,7 +77,7 @@ export async function readHxxi(
 }
 
 export default defineAdapter({
-  slug: "d2-hxxi-btc",
+  slug: "d2-finance-hxxi-btc",
   name: "D2 Finance hXXI BTC",
   url: `https://d2.finance/strategies/999/${VAULT}`,
   category: "yield-bearing",

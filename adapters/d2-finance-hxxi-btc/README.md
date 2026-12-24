@@ -1,6 +1,6 @@
 # D2 Finance hXXI BTC
 
-`d2-hxxi-btc` tracks the [hXXI BTC vault](https://d2.finance/strategies/999/0xf44f49E6577B3934f981C6f0629d15154d2606E6) on HyperEVM (chain 999). Users deposit Unit Bitcoin (uBTC) for hXXI shares. [D2 trades in rounds](https://gitbook.d2.finance/protocol/architecture). The manager may deploy funds through a [trading wallet](https://gitbook.d2.finance/disclaimers/disclaimer-and-restrictions). The price per share reflects gains and losses when funds return.
+`d2-finance-hxxi-btc` tracks the [hXXI BTC vault](https://d2.finance/strategies/999/0xf44f49E6577B3934f981C6f0629d15154d2606E6) on HyperEVM (chain 999). Users deposit Unit Bitcoin (uBTC) for hXXI shares. [D2 trades in rounds](https://gitbook.d2.finance/protocol/architecture). The manager may deploy funds through a [trading wallet](https://gitbook.d2.finance/disclaimers/disclaimer-and-restrictions). The price per share reflects gains and losses when funds return.
 
 ## What the row means
 
@@ -22,9 +22,9 @@ The optional `BITCOINYIELD_RPC_HYPEREVM` setting takes an archive RPC URL. Witho
 
 ```sh
 pnpm build
-pnpm cli test d2-hxxi-btc
-pnpm cli validate d2-hxxi-btc
-pnpm exec tsx --test tests/d2-hxxi-btc.test.ts
+pnpm cli test d2-finance-hxxi-btc
+pnpm cli validate d2-finance-hxxi-btc
+pnpm exec tsx --test tests/d2-finance-hxxi-btc.test.ts
 ```
 
-Validation should accept one row and drop none. Compare the uBTC balance and share price with D2’s vault page. The website product slug must match `d2-hxxi-btc`. Label the rate **APY on completed rounds** and explain that it excludes gains and losses on open trades.
+Validation should accept one row and drop none. Compare the uBTC balance and share price with D2’s vault page. The website product slug must match `d2-finance-hxxi-btc`. Label the rate **APY on completed rounds** and explain that it excludes gains and losses on open trades.
