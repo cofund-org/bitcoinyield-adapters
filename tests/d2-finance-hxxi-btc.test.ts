@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { PublicClient } from "viem";
 import { adapters, runAdapter } from "../src/index.js";
-import { readHxxi } from "../adapters/d2-hxxi-btc/index.js";
+import { readHxxi } from "../adapters/d2-finance-hxxi-btc/index.js";
 
-const adapter = adapters["d2-hxxi-btc"]!;
+const adapter = adapters["d2-finance-hxxi-btc"]!;
 const NOW = 1_797_464_523n; // 2026-12-16
 const HEIGHT = 54_094_136n;
 const at = (iso: string) => BigInt(Date.parse(`${iso}Z`) / 1000);
