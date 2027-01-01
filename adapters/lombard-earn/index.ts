@@ -26,6 +26,9 @@ const VAULT_FEED = `https://bff.prod.lombard-fi.com/sevenseas-api/daily-data/all
 const APY_WINDOW_DAYS = 30;
 // Daily rows; a much shorter window means missing days.
 const MIN_WINDOW_DAYS = 25;
+// Rows are stamped 00:00 UTC. Before today's row is published the baseline is
+// 31 days back, so one day of slack cuts it off; the rest covers missing days.
+const FEED_SLACK_DAYS = 5;
 const DAY_SECONDS = 86_400;
 
 interface ApySummary {
@@ -51,9 +54,9 @@ export default defineAdapter({
   custody: "multisig",
 
   async fetch() {
-    // A day of slack so the baseline row exists even if today's is late.
     const fromSeconds =
-      Math.floor(Date.now() / 1000) - (APY_WINDOW_DAYS + 1) * DAY_SECONDS;
+      Math.floor(Date.now() / 1000) -
+      (APY_WINDOW_DAYS + FEED_SLACK_DAYS) * DAY_SECONDS;
     const [apyData, vaultData] = await Promise.all([
       http.get<ApySummary>(APY_URL),
       http.get<VaultEntry[]>(`${VAULT_FEED}/${fromSeconds}/latest`),
